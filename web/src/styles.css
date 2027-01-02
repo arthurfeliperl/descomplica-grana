@@ -1141,3 +1141,86 @@ input:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Escala: 16px em notebooks, até 20px em monitores largos (só afeta valores em rem) */
+html { font-size: clamp(100%, 0.5rem + 0.56vw, 125%); scroll-padding-top: 5.5rem; }
+
+.site-header { position: sticky; top: 0; border-bottom: 1px solid var(--line); }
+.header-inner .nav-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.1rem; border-radius: 0.7rem;
+  color: var(--green-dark); background: var(--orange); font-weight: 800;
+}
+
+/* Textos */
+.brand-wordmark strong { font-size: 1rem; }
+.brand-wordmark span { font-size: 0.7rem; }
+.header-inner nav { font-size: 0.95rem; }
+.eyebrow, .lead-form .eyebrow, .card-number, .founder-role, .profile-focus,
+.profile-number, .founder-art > p, .footer-legal, .form-message { font-size: 0.75rem; }
+.lead-form label, .form-intro, .card-highlight span, .contact-link,
+.footer-main h2, .footer-main > div a, .footer-main > div span, .hero-note { font-size: 0.8125rem; }
+.lead-form input, .investment-card > p, .profile-card p, .investment-card > a { font-size: 0.875rem; }
+.lead-form input { height: 2.75rem; }
+.hero-description { font-size: 1.0625rem; }
+.section-heading > p:last-child, .profile-action p, .founder-copy > p,
+.closing-cta > p:not(.eyebrow), .button { font-size: 0.9375rem; }
+.founder-copy blockquote { font-size: 1rem; }
+.lead-form h2, .investment-card h3, .profile-card h3 { font-size: 1.4rem; }
+.investment-carousel { height: 27rem; }
+.investment-card { min-height: 19.75rem; }
+
+@media (min-width: 861px) {
+  .section-wrap, .header-inner, .footer-main, .footer-legal { width: min(75rem, 100% - 4rem); }
+  .header-inner { min-height: 4.75rem; }
+
+  /* Links no centro da barra e botão à direita */
+  .header-inner nav {
+    position: absolute; inset: 0; transform: none;
+    justify-content: center; gap: 2.125rem; pointer-events: none;
+  }
+  .header-inner nav > a { pointer-events: auto; }
+  .header-inner .nav-cta { position: absolute; right: 0; }
+
+  .hero {
+    width: 100%;
+    min-height: min(100svh - 4.75rem, 44rem);
+    grid-template-columns: minmax(0, 1fr) 23.75rem;
+    padding: 4rem max(2rem, (100% - 75rem) / 2);
+  }
+  .hero h1 { font-size: clamp(2.625rem, 4.4vw, 4.25rem); }
+  .section-heading h2 { font-size: clamp(2.25rem, 3.5vw, 3rem); }
+}
+
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; width: 42px; height: 42px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 50%; background: transparent;
+  }
+  .menu-toggle span { width: 17px; height: 2px; background: var(--green); }
+
+  .header-inner nav {
+    position: absolute; top: 100%; left: 0; right: 0; transform: none;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 0.5rem 1.1rem 1rem; border: 1px solid var(--line); border-radius: 1rem;
+    background: var(--paper); box-shadow: 0 20px 30px #152f1a1c;
+  }
+  .header-inner nav.nav-open { display: flex; }
+  .header-inner nav > a:not(.nav-cta) { padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+  .header-inner .nav-cta { justify-content: center; margin-top: 0.875rem; }
+
+  .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); border-radius: 0; }
+  .hero > * { width: 100%; max-width: 36rem; margin-inline: auto; }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .investment-card { width: 34%; }
+}
+
+@media (max-width: 420px) {
+  .form-row, .footer-main { grid-template-columns: minmax(0, 1fr); }
+  .form-row { gap: 0.9375rem; }
+  .footer-main a { overflow-wrap: anywhere; }
+}
