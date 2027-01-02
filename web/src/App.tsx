@@ -1,8 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { founders, investments, profiles } from './data';
-
-const PROFILE_FORM_URL = 'https://forms.gle/WXDDjsmVxBEagRrv9';
-
+import Questionario from './Questionario';
+ 
 function Arrow({ direction = 'right' }: { direction?: 'left' | 'right' }) {
   return (
     <svg
@@ -23,7 +22,7 @@ function Arrow({ direction = 'right' }: { direction?: 'left' | 'right' }) {
     </svg>
   );
 }
-
+ 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return (
     <a
@@ -56,27 +55,27 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
     </a>
   );
 }
-
-function App() {
+ 
+function Landing() {
   const [activeInvestment, setActiveInvestment] = useState(2);
   const [activeFounder, setActiveFounder] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState('');
-
+ 
   const moveInvestment = (direction: number) => {
     setActiveInvestment(
       (current) =>
         (current + direction + investments.length) % investments.length,
     );
   };
-
+ 
   const handleLeadSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormMessage('Protótipo: o formulário ainda não está conectado.');
   };
-
+ 
   const founder = founders[activeFounder];
-
+ 
   return (
     <>
       <header className="site-header">
@@ -115,7 +114,7 @@ function App() {
           </nav>
         </div>
       </header>
-
+ 
       <main>
         <section
           aria-labelledby="hero-title"
@@ -193,7 +192,7 @@ function App() {
             </p>
           </form>
         </section>
-
+ 
         <section
           aria-labelledby="investments-title"
           className="investments section-wrap"
@@ -277,7 +276,7 @@ function App() {
             </button>
           </div>
         </section>
-
+ 
         <section
           aria-labelledby="profile-title"
           className="profile-section"
@@ -306,18 +305,13 @@ function App() {
             </div>
             <div className="profile-action">
               <p>Quer entender qual desses perfis mais combina com você?</p>
-              <a
-                className="button button-primary"
-                href={PROFILE_FORM_URL}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a className="button button-primary" href="#/questionario">
                 Descobrir meu perfil <Arrow />
               </a>
             </div>
           </div>
         </section>
-
+ 
         <section
           aria-labelledby="team-title"
           className="team-section section-wrap"
@@ -404,7 +398,7 @@ function App() {
             </div>
           </div>
         </section>
-
+ 
         <section className="closing-cta">
           <p className="eyebrow eyebrow-light">
             <span /> Seu próximo passo
@@ -419,7 +413,7 @@ function App() {
           </a>
         </section>
       </main>
-
+ 
       <footer className="site-footer">
         <div className="footer-main">
           <Brand inverse />
@@ -447,5 +441,18 @@ function App() {
     </>
   );
 }
-
+ 
+// Escolhe a tela pelo endereço: questionário ou página inicial
+function App() {
+  const [rota, setRota] = useState(window.location.hash);
+ 
+  useEffect(() => {
+    const mudar = () => setRota(window.location.hash);
+    window.addEventListener('hashchange', mudar);
+    return () => window.removeEventListener('hashchange', mudar);
+  }, []);
+ 
+  return rota === '#/questionario' ? <Questionario /> : <Landing />;
+}
+ 
 export default App;
